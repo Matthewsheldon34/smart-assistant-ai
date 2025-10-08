@@ -49,8 +49,9 @@ select{
   padding: 1rem;
   border-radius: 1rem;
   background: rgba(84, 104, 112, 0.6);
+    -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+
   box-shadow: 0 8px 24px rgba(0,0,0,0.4);
   position: relative;
   z-index: 1;

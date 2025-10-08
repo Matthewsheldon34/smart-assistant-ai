@@ -1,4 +1,4 @@
-import Front from './Front'
+import Front from "./Componets/Front";
 function App() {
   return (
     <>
