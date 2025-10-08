@@ -1,0 +1,12 @@
+{
+  "env": {
+    "node": true,
+    "es2025": true
+  },
+  "extends": "eslint:recommended",
+  "parserOptions": {
+    "ecmaVersion": 2023,
+    "sourceType": "module"
+  },
+  "rules": {}
+}

@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Auto-Reply Assistant",
+  "version": "1.0.1",
+  "description": "Capture selected text and generate AI smart replies instantly.",
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "http://localhost:8080/*",
+    "https://your-smart-reply-api.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Smart Reply"
+  },
+  "background": {
+    "service_worker": "background.js",
+      "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.linkedin.com/*",
+        "*://web.whatsapp.com/*",
+        "*://*.x.com/*",
+        "*://mail.google.com/*",
+        "*://www.instagram.com/*",
+        "*://instagram.com/*",
+        "*://www.facebook.com/*",
+        "*://facebook.com/*",
+        "*://www.tiktok.com/*",
+        "*://tiktok.com/*",
+        "*://web.telegram.org/*",
+        "*://telegram.org/*",
+        "*://www.threads.com/*",
+        "*://threads.com/*",
+        "*://www.pinterest.com/*",
+        "*://pinterest.com/*",
+        "*://www.snapchat.com/*",
+        "*://snapchat.com/*",
+        "*://www.twitch.tv/*",
+        "*://twitch.tv/*",
+        "*://discord.com/*",
+        "*://www.line.me/*",
+        "*://line.me/*",
+        "*://www.messenger.com/*",
+        "*://messenger.com/*",
+        "*://www.tumblr.com/*",
+        "*://tumblr.com/*",
+        "*://www.wechat.com/*",
+        "*://wechat.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt+/ZOa941PShY7vMaOYhbtlPMWKbZqcQbNrFaRXfYzyaX0jVpmCz8N1zrqG8MrlSUQ5bF7iFJTMcG7Xx8yKGR57WcKjsa0t9q/TyWPoNWPWOybUNqwKnaGl+eQekKrpfLhzt8xWETfF3+iCuxX+mvmWffwaYJ1tsAjDvyPIq7T5+ZXQx4qAllpM9stLIpa1yFyKQr9twrBO5OfdfWc+z1YkEf0INFX5my5m/iDo/vjbLZigKqXg1qJouQd2WO8kEDjzZ67AhB5mSd4VWxbK6kyF4j+BqNgMZb7wn3QPRG9HwbhzJqL2jvkBQZsTDMzKeoXIloKxJfpwW6igPkN+kXwIDAQAB"
+}
