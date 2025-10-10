@@ -4,52 +4,67 @@ body {
   border-radius: 1rem;
   width: 600px;
   font-size: 21px;
-  background: url("./image-2.jpg") no-repeat center center fixed;
-  background-size: cover;
   color: #f1f1f1;
   margin: 3rem auto;
   position: relative;
   overflow: hidden;
   z-index: 0;
 
-  /* Floating background */
-  animation: floatBackground 150s ease-in-out infinite;
+  /* Animated gradient background */
+  background: linear-gradient(270deg, #0f2027, #203a43, #2c5364, #6a11cb, #2575fc);
+  background-size: 1000% 1000%;
+  animation: gradientFlow 30s ease infinite;
 }
 
-@keyframes floatBackground {
-  0%   { background-position: 0 0; }
-  10%  { background-position: 12px 25px; }
-  20%  { background-position: -18px 10px; }
-  30%  { background-position: 8px -15px; }
-  40%  { background-position: -10px -20px; }
-  50%  { background-position: 15px 12px; }
-  60%  { background-position: -12px 18px; }
-  70%  { background-position: 5px -12px; }
-  80%  { background-position: -8px 8px; }
-  90%  { background-position: 10px -10px; }
-  100% { background-position: 0 0; }
+/* Smooth flowing gradient */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
+
+/* Add glowing effect overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: pulseGlow 8s infinite alternate;
+  z-index: -1;
+}
+
+/* Glow animation */
+@keyframes pulseGlow {
+  0% { transform: scale(1) rotate(0deg); opacity: 0.4; }
+  100% { transform: scale(1.5) rotate(360deg); opacity: 0.7; }
+}
+
 label {
   display: block;
   margin-bottom: 8px;
   font-size: 20px;
 }
-select{
+
+select {
   width: 100%;
   height: 5vh;
   padding: 5px;
   font-size: 20px;
   font-weight: bold;
   border-radius: 10px;
-    border: #172635 3px solid;
-    margin-bottom: 1rem;
+  border: #172635 3px solid;
+  margin-bottom: 1rem;
 }
+
 .container-form {
   border: 2px solid rgba(255, 255, 255, 0.2);
   padding: 1rem;
   border-radius: 1rem;
   background: rgba(84, 104, 112, 0.6);
-    -webkit-backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 
   box-shadow: 0 8px 24px rgba(0,0,0,0.4);
@@ -62,24 +77,26 @@ select{
   overflow-y: auto;
   padding-bottom: 2rem;  /* extra space at bottom */
 }
+
 textarea {
   width: 100%;
-  height: 20vh;              /* fixed height */
+  height: 20vh;
   padding: 10px;
   font-size: 20px;
   border-radius: 10px;
   border: #172635 3px solid;
-  resize: none;              /* prevent manual resizing */
-  overflow-y: auto;          /* scroll inside if text is long */
-  box-sizing: border-box;    /* include padding in width/height */
-  background-color: rgba(255, 255, 255, 0.85); /* optional: better readability */
-  color: #1a1a1a;           /* text color inside textarea */
+  resize: none;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #1a1a1a;
 }
 
-.text-form{
+.text-form {
   font-size: 25px;
   font-weight: bold;
 }
+
 /* Buttons */
 button {
   width: 22em;
@@ -88,7 +105,7 @@ button {
   padding: 10px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, #007bff, #00c6ff);
+  background: linear-gradient(135deg, #1a4574, #055268);
   color: white;
   font-size: 25px;
   font-weight: bold;
@@ -98,12 +115,15 @@ button {
 }
 
 button:hover {
-  background: linear-gradient(135deg, #0056b3, #0099cc);
-  box-shadow: 0 0 20px rgba(0, 198, 255, 1);
+  background: linear-gradient(135deg, #014894, #035b79);
+  box-shadow: 0 0 20px rgb(5, 60, 75);
 }
-p{
+
+p {
   font-size: 22px;
-  font-weight: bold;}
+  font-weight: bold;
+}
+
 #replyBox {
   margin-top: 15px;
 }
@@ -121,12 +141,87 @@ p{
   margin-top: 5px;
   font-size: 12px;
   padding: 4px 8px;
-  background: #007bff;
+  background: #011327;
   color: white;
   border-radius: 5px;
   cursor: pointer;
 }
 
 .copyBtn:hover {
-  background: #0056b3;
+  background: #040e1a;
+}
+
+/* ------------------ Responsive Media Queries ------------------ */
+
+/* Tablets */
+@media (max-width: 768px) {
+  body {
+    font-size: 18px;
+    width: 100%;
+    margin: 1.5rem auto;
+  }
+
+  .container-form {
+    padding: 0.8rem;
+    border-radius: 0.8rem;
+    max-height: 85vh;
+  }
+
+  textarea {
+    height: 18vh;
+    font-size: 18px;
+  }
+
+  select {
+    font-size: 18px;
+    height: 8vh;
+  }
+
+  button {
+    font-size: 20px;
+    width: 100%;
+    height: 8vh;
+  }
+
+  p,
+  .text-form {
+    font-size: 20px;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+  body {
+    font-size: 16px;
+    padding: 5px;
+    margin: 1rem auto;
+  }
+
+  .container-form {
+    padding: 0.6rem;
+    border-radius: 0.6rem;
+    max-height: 80vh;
+  }
+
+  textarea {
+    height: 15vh;
+    font-size: 16px;
+  }
+
+  select {
+    font-size: 18px;
+    height: 10vh;
+    padding: 4px;
+  }
+
+  button {
+    font-size: 18px;
+    height: 10vh;
+    width: 100%;
+  }
+
+  p,
+  .text-form {
+    font-size: 18px;
+  }
 }

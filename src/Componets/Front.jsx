@@ -66,11 +66,11 @@ const Front = () => {
         </button>
 
         <div id="replyBox">
-          <h3 className="text-lg md:text-xl font-semibold mb-3">Suggestions:</h3>
+          <h3 className="text-lg md:text-2xl font-semibold mb-3">Suggestions:</h3>
           {replies.length > 0 ? (
-            <ul className="list-disc list-inside space-y-2">
+            <ul className="list-disc list-inside space-y-2 text-2xl">
               {replies.map((r, i) => (
-                <li key={i} className="bg-gray-100 p-2 md:p-3 rounded-md">{r}</li>
+                <li key={i} className="bg-gray-100 p-2 md:p-3 rounded-md text-2xl">{r}</li>
               ))}
             </ul>
           ) : (

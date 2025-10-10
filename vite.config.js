@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/assistant-ai-extension-for-reply/', // 👈 must match your repo name
+  base: '', // 👈 must match your repo name
   plugins: [
     tailwindcss(),
     react({

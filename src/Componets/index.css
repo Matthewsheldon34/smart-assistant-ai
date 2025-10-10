@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-/* optional: your custom styles */
 body {
- background-color:#1a202c; /* Tailwind's gray-100 */
-
+background-color: black;
 }
