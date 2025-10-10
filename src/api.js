@@ -1,6 +1,6 @@
 // src/api.js (or any frontend file)
 export async function generateFromServer(prompt) {
-  const res = await fetch('https://smart-assistant-ai.netlify.app/.netlify/functions/generate', {
+  const res = await fetch('https://smart-assistant-chart-reply-eoe1.onrender.com', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ prompt })

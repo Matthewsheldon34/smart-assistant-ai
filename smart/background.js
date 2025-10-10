@@ -3,8 +3,8 @@
 // ⚠️ Never set USE_DIRECT_GEMINI=true in public release
 const USE_DIRECT_GEMINI = false;
 
-// Backend URL (deployed on Render)
-const BACKEND_URL = "https://smart-assistant-backend.onrender.com";
+// Updated backend URL (Render)
+const BACKEND_URL = "https://smart-assistant-chart-reply-eoe1.onrender.com";
 
 console.log("Background service worker running");
 
@@ -19,9 +19,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
   async function fetchReplies() {
     try {
-      let data = [];
-
-      // Always use backend in production
       const res = await fetch(`${BACKEND_URL}/generate/reply`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -35,13 +32,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       }
 
       const json = await res.json();
+
       if (!json.replies || !Array.isArray(json.replies)) {
         throw new Error("Invalid backend response format");
       }
 
-      data = json.replies;
       clearTimeout(timeoutId);
-      sendResponse({ replies: data });
+      sendResponse({ replies: json.replies });
 
     } catch (err) {
       clearTimeout(timeoutId);

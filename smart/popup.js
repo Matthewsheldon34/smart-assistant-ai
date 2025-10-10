@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const suggestionsList = document.getElementById("suggestions");
 
   // --- Config ---
-  const BACKEND_URL = "https://smart-assistant-backend.onrender.com"; // ✅ Render backend
+  const BACKEND_URL = "https://smart-assistant-chart-reply-eoe1.onrender.com"; // ✅ Updated Render backend
 
   function copyToClipboard(text) {
     navigator.clipboard.writeText(text)
