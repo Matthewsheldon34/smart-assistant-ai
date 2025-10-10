@@ -1,4 +1,4 @@
-// server.cjs — Gemini backend for deployment (Render/Heroku/other Node host)
+// server.cjs — Gemini backend for deployment (Render/Heroku)
 
 const express = require("express");
 const cors = require("cors");
@@ -6,7 +6,7 @@ const dotenv = require("dotenv");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 
-// Node 18+ has fetch built-in; fallback if not available
+// Node 18+ has fetch built-in; fallback for older Node
 let fetchFn;
 try {
   fetchFn = fetch;
@@ -14,7 +14,7 @@ try {
   fetchFn = require("node-fetch");
 }
 
-dotenv.config();
+dotenv.config(); // Load .env locally
 
 // --- Config ---
 const app = express();
@@ -22,17 +22,19 @@ const PORT = process.env.PORT || 8080;
 const GEMINI_KEY = process.env.GEMINI_API_KEY || process.env.LLM_API_KEY;
 const GEMINI_MODEL =
   process.env.GEMINI_MODEL || "gemini-2.5-flash-lite-preview-06-17";
-const MOCK = process.env.MOCK === "true";
+// Convert MOCK string to boolean safely
+const MOCK = String(process.env.MOCK).toLowerCase() === "true";
 
-// Endpoint base
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 // --- Middleware ---
 app.use(helmet());
-app.use(cors({ origin: "*" })); // in prod: restrict to your frontend domain
+app.use(cors({
+  origin: process.env.FRONTEND_URL || "*", // Use frontend URL in production
+}));
 app.use(express.json());
 
-// Rate limiting: 60 req/min per IP
+// Rate limiting: 60 requests/min per IP
 app.use(rateLimit({ windowMs: 60 * 1000, max: 60 }));
 
 // --- Health check ---
@@ -52,7 +54,6 @@ Length: ${length}
 Generate 3 social media posts. Plain text only. Do not number or label them.`;
 }
 
-// Call Gemini API
 async function callGemini(prompt) {
   if (MOCK) {
     return [
@@ -87,7 +88,7 @@ async function callGemini(prompt) {
 
   const lines = content
     .split(/\n+/)
-    .map((line) => line.replace(/^\s*\d+[.)]\s*/, "")) // strip numbering if Gemini adds it
+    .map((line) => line.replace(/^\s*\d+[.)]\s*/, "")) // strip numbering
     .filter((line) => line.trim() !== "");
 
   return lines;
@@ -126,5 +127,5 @@ app.post("/generate/post", async (req, res) => {
 
 // --- Start server ---
 app.listen(PORT, () => {
-  console.log(`🚀 Gemini backend running on http://localhost:${PORT}`);
+  console.log(`🚀 Gemini backend running on port ${PORT}`);
 });

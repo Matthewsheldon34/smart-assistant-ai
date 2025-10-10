@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .catch(err => console.error("Clipboard error:", err));
   }
 
-  async function fetchWithTimeout(resource, options = {}, timeout = 10000) {
+  async function fetchWithTimeout(resource, options = {}, timeout = 15000) {
     const controller = new AbortController();
     const id = setTimeout(() => controller.abort(), timeout);
     const response = await fetch(resource, { ...options, signal: controller.signal });
@@ -33,8 +33,9 @@ document.addEventListener("DOMContentLoaded", () => {
     suggestionsList.innerHTML = "<li>Loading...</li>";
 
     try {
+      // Use Render backend
       const res = await fetchWithTimeout(
-        "https://smart-assistant-ai.netlify.app/.netlify/functions/generate",
+        "https://smart-assistant-backend.onrender.com/generate/reply",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -68,7 +69,6 @@ document.addEventListener("DOMContentLoaded", () => {
       console.error("Error fetching replies:", err);
       suggestionsList.innerHTML = `<li>Error: ${err.message}</li>`;
     } finally {
-      // Reset button
       generateBtn.disabled = false;
       generateBtn.textContent = "Generate";
     }
