@@ -1,4 +1,4 @@
-// server.cjs — Gemini backend for deployment (Render/Heroku)
+// server.cjs — Gemini backend for deployment (Render)
 
 const express = require("express");
 const cors = require("cors");
@@ -22,15 +22,15 @@ const PORT = process.env.PORT || 8080;
 const GEMINI_KEY = process.env.GEMINI_API_KEY || process.env.LLM_API_KEY;
 const GEMINI_MODEL =
   process.env.GEMINI_MODEL || "gemini-2.5-flash-lite-preview-06-17";
-// Convert MOCK string to boolean safely
 const MOCK = String(process.env.MOCK).toLowerCase() === "true";
 
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 // --- Middleware ---
+app.set("trust proxy", 1); // ✅ Fix for Render/Heroku proxy headers
 app.use(helmet());
 app.use(cors({
-  origin: process.env.FRONTEND_URL || "*", // Use frontend URL in production
+  origin: process.env.FRONTEND_URL || "*",
 }));
 app.use(express.json());
 
@@ -39,6 +39,11 @@ app.use(rateLimit({ windowMs: 60 * 1000, max: 60 }));
 
 // --- Health check ---
 app.get("/health", (req, res) => res.json({ ok: true }));
+
+// --- Root route (for testing Render deploy) ---
+app.get("/", (req, res) => {
+  res.send("🚀 Gemini backend is running!");
+});
 
 // --- Helpers ---
 function buildReplyPrompt(message, tone) {

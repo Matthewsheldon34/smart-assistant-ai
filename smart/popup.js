@@ -4,6 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const toneSelect = document.getElementById("tone");
   const suggestionsList = document.getElementById("suggestions");
 
+  // --- Config ---
+  const BACKEND_URL = "https://smart-assistant-backend.onrender.com"; // ✅ Render backend
+
   function copyToClipboard(text) {
     navigator.clipboard.writeText(text)
       .then(() => alert("Copied!"))
@@ -13,9 +16,12 @@ document.addEventListener("DOMContentLoaded", () => {
   async function fetchWithTimeout(resource, options = {}, timeout = 15000) {
     const controller = new AbortController();
     const id = setTimeout(() => controller.abort(), timeout);
-    const response = await fetch(resource, { ...options, signal: controller.signal });
-    clearTimeout(id);
-    return response;
+    try {
+      const response = await fetch(resource, { ...options, signal: controller.signal });
+      return response;
+    } finally {
+      clearTimeout(id);
+    }
   }
 
   generateBtn.addEventListener("click", async () => {
@@ -33,9 +39,9 @@ document.addEventListener("DOMContentLoaded", () => {
     suggestionsList.innerHTML = "<li>Loading...</li>";
 
     try {
-      // Use Render backend
+      // ✅ Correct endpoint
       const res = await fetchWithTimeout(
-        "https://smart-assistant-backend.onrender.com/generate/reply",
+        `${BACKEND_URL}/generate/reply`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -45,6 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!res.ok) {
         const errText = await res.text();
+        console.error(`❌ Backend error ${res.status}:`, errText);
         throw new Error(`Server responded ${res.status}: ${errText}`);
       }
 
@@ -66,8 +73,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
     } catch (err) {
-      console.error("Error fetching replies:", err);
-      suggestionsList.innerHTML = `<li>Error: ${err.message}</li>`;
+      console.error("❌ Error fetching replies:", err);
+      suggestionsList.innerHTML = `<li style="color:red;">Error: ${err.message}</li>`;
     } finally {
       generateBtn.disabled = false;
       generateBtn.textContent = "Generate";
